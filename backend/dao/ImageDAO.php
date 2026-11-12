@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . "/Image.php";
-require_once __DIR__ . "/GestionStyle.php";
-require_once __DIR__ . "/GestionPhotographe.php";
-require_once __DIR__ . "/GestionLicence.php";
+require_once __DIR__ . "/../classes/Image.php";
+require_once __DIR__ . "/StyleDAO.php";
+require_once __DIR__ . "/PhotographeDAO.php";
+require_once __DIR__ . "/LicenceDAO.php";
 
-class GestionImage {
-    private string $fichierData = __DIR__ . "/../data/gestionImage.json";
+class ImageDAO {
+    private static string $dataFile = __DIR__ . "/../data/gestionImage.json";
     private string $dossierImages = __DIR__ . "/../images/";
 
-    private function enregistrerFichier(array $fichier): string {
+    public function enregistrerFichier(array $fichier): string {
         if (!isset($fichier["error"]) || $fichier["error"] !== UPLOAD_ERR_OK) {
             throw new InvalidArgumentException("Erreur lors du téléchargement de la photo.");
         }
@@ -47,7 +47,7 @@ class GestionImage {
         return "images/" . $nomAleatoire;
     }
 
-    private function supprimerFichierPhysique(string $urlImage): void {
+    public function supprimerFichierPhysique(string $urlImage): void {
         $dossierImagesReel = realpath($this->dossierImages);
         $cheminComplet = __DIR__ . "/../" . $urlImage;
         $cheminReel = realpath($cheminComplet);
@@ -59,19 +59,19 @@ class GestionImage {
         }
     }
 
-    private function verifierRelations(int $idStyle, int $idPhotographe, int $idLicence): void {
-        $gestionStyle = new GestionStyle();
-        if ($gestionStyle->getById($idStyle) === null) {
+    public function verifierRelations(int $idStyle, int $idPhotographe, int $idLicence): void {
+        $styleDao = new StyleDAO();
+        if ($styleDao->getById($idStyle) === null) {
             throw new InvalidArgumentException("Le style sélectionné n'existe pas.");
         }
 
-        $gestionPhotographe = new GestionPhotographe();
-        if (!$gestionPhotographe->existe($idPhotographe)) {
+        $photographeDao = new PhotographeDAO();
+        if (!$photographeDao->existe($idPhotographe)) {
             throw new InvalidArgumentException("Le photographe sélectionné n'existe pas.");
         }
 
-        $gestionLicence = new GestionLicence();
-        if (!$gestionLicence->existe($idLicence)) {
+        $licenceDao = new LicenceDAO();
+        if (!$licenceDao->existe($idLicence)) {
             throw new InvalidArgumentException("La licence sélectionnée n'existe pas.");
         }
     }
@@ -95,15 +95,16 @@ class GestionImage {
             $data[] = $img->toArray();
         }
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-        $resultat = file_put_contents($this->fichierData, $json, LOCK_EX);
+        $resultat = file_put_contents(self::$dataFile, $json, LOCK_EX);
         return ($resultat !== false);
     }
 
-    public function getAll(): array {
-        if (!file_exists($this->fichierData)) {
+    public function AfficherTous(): array {
+        if (!file_exists(self::$dataFile)) {
+            file_put_contents(self::$dataFile, json_encode([], JSON_PRETTY_PRINT));
             return [];
         }
-        $json = file_get_contents($this->fichierData);
+        $json = file_get_contents(self::$dataFile);
         $data = json_decode($json, true);
         if (!is_array($data)) {
             return [];
@@ -127,8 +128,12 @@ class GestionImage {
         return $images;
     }
 
+    public function getAll(): array {
+        return $this->AfficherTous();
+    }
+
     public function getById(int $id): ?Image {
-        $images = $this->getAll();
+        $images = $this->AfficherTous();
         foreach ($images as $img) {
             if ($img->getIdImage() === $id) {
                 return $img;
@@ -157,7 +162,7 @@ class GestionImage {
         $urlImage = $this->enregistrerFichier($fichier);
 
         try {
-            $images = $this->getAll();
+            $images = $this->AfficherTous();
             $nouvelId = $this->calculerNouvelId($images);
             $dateAjout = date("Y-m-d");
             $statut = "en_attente";
@@ -197,7 +202,7 @@ class GestionImage {
         int $idLicence,
         ?array $fichier
     ): Image {
-        $images = $this->getAll();
+        $images = $this->AfficherTous();
         $imageAModifier = null;
         foreach ($images as $img) {
             if ($img->getIdImage() === $id) {
@@ -247,7 +252,7 @@ class GestionImage {
     }
 
     public function valider(int $id): Image {
-        $images = $this->getAll();
+        $images = $this->AfficherTous();
         $imageAValider = null;
         foreach ($images as $img) {
             if ($img->getIdImage() === $id) {
@@ -271,7 +276,7 @@ class GestionImage {
     }
 
     public function supprimer(int $id): void {
-        $images = $this->getAll();
+        $images = $this->AfficherTous();
         $imageASupprimer = null;
         $nouvellesImages = [];
         foreach ($images as $img) {

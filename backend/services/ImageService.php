@@ -1,16 +1,17 @@
 <?php
-require_once __DIR__ . "/../classes/GestionImage.php";
+require_once __DIR__ . "/BaseService.php";
+require_once __DIR__ . "/../dao/ImageDAO.php";
 
-class ImageController {
-    private GestionImage $gestion;
+class ImageService extends BaseService {
+    private ImageDAO $imageDao;
 
     public function __construct() {
-        $this->gestion = new GestionImage();
+        $this->imageDao = new ImageDAO();
     }
 
     public function listerImages(?int $id = null): array {
         if ($id !== null) {
-            $image = $this->gestion->getById($id);
+            $image = $this->imageDao->getById($id);
             if ($image === null) {
                 http_response_code(404);
                 return ["erreur" => "Image introuvable."];
@@ -29,7 +30,7 @@ class ImageController {
             ];
         }
 
-        $images = $this->gestion->getAll();
+        $images = $this->imageDao->AfficherTous();
         $data = [];
         foreach ($images as $img) {
             $data[] = [
@@ -71,7 +72,7 @@ class ImageController {
         $idLicence = isset($_POST["id_licence"]) ? (int)$_POST["id_licence"] : 0;
 
         try {
-            $nouvelleImage = $this->gestion->ajouter(
+            $nouvelleImage = $this->imageDao->ajouter(
                 $titre,
                 $description,
                 $idStyle,
@@ -101,7 +102,7 @@ class ImageController {
     }
 
     public function modifierImage(int $id): array {
-        $imageExistante = $this->gestion->getById($id);
+        $imageExistante = $this->imageDao->getById($id);
         if ($imageExistante === null) {
             http_response_code(404);
             return ["erreur" => "Image introuvable."];
@@ -131,7 +132,7 @@ class ImageController {
         $idLicence = isset($_POST["id_licence"]) ? (int)$_POST["id_licence"] : 0;
 
         try {
-            $imageModifiee = $this->gestion->modifier(
+            $imageModifiee = $this->imageDao->modifier(
                 $id,
                 $titre,
                 $description,
@@ -167,7 +168,7 @@ class ImageController {
 
     public function validerImage(int $id): array {
         try {
-            $imageValidee = $this->gestion->valider($id);
+            $imageValidee = $this->imageDao->valider($id);
             http_response_code(200);
             return [
                 "id_image" => $imageValidee->getIdImage(),
@@ -194,7 +195,7 @@ class ImageController {
 
     public function supprimerImage(int $id): array {
         try {
-            $this->gestion->supprimer($id);
+            $this->imageDao->supprimer($id);
             http_response_code(200);
             return ["message" => "Image supprimée avec succès."];
         } catch (Exception $e) {

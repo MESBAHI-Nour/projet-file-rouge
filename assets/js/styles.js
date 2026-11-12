@@ -1,4 +1,4 @@
-const API_STYLES = "http://localhost:8000/backend/api/api_style.php";
+const API_STYLES = "backend/api/api_style.php";
 
 function extraireJson(texte) {
     if (!texte) {

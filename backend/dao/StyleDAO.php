@@ -1,15 +1,16 @@
 <?php
-require_once __DIR__ . "/StylePhotographique.php";
+require_once __DIR__ . "/../classes/StylePhotographique.php";
 
-class GestionStyle {
-    private string $fichierData = __DIR__ . "/../data/gestionStyle.json";
-    private string $fichierImages = __DIR__ . "/../data/gestionImage.json";
+class StyleDAO {
+    private static string $dataFile = __DIR__ . "/../data/gestionStyle.json";
+    private static string $imagesFile = __DIR__ . "/../data/gestionImage.json";
 
-    public function getAll(): array {
-        if (!file_exists($this->fichierData)) {
+    public function AfficherTous(): array {
+        if (!file_exists(self::$dataFile)) {
+            file_put_contents(self::$dataFile, json_encode([], JSON_PRETTY_PRINT));
             return [];
         }
-        $json = file_get_contents($this->fichierData);
+        $json = file_get_contents(self::$dataFile);
         $data = json_decode($json, true);
         if (!is_array($data)) {
             return [];
@@ -27,8 +28,12 @@ class GestionStyle {
         return $styles;
     }
 
+    public function getAll(): array {
+        return $this->AfficherTous();
+    }
+
     public function getById(int $id): ?StylePhotographique {
-        $styles = $this->getAll();
+        $styles = $this->AfficherTous();
         foreach ($styles as $style) {
             if ($style->getIdStyle() === $id) {
                 return $style;
@@ -38,7 +43,7 @@ class GestionStyle {
     }
 
     public function nomExiste(string $nom, int $idExclu = 0): bool {
-        $styles = $this->getAll();
+        $styles = $this->AfficherTous();
         $nomNettoye = mb_strtolower(trim($nom));
         foreach ($styles as $style) {
             if ($style->getIdStyle() !== $idExclu) {
@@ -51,10 +56,10 @@ class GestionStyle {
     }
 
     public function styleUtiliseParImage(int $idStyle): bool {
-        if (!file_exists($this->fichierImages)) {
+        if (!file_exists(self::$imagesFile)) {
             return false;
         }
-        $json = file_get_contents($this->fichierImages);
+        $json = file_get_contents(self::$imagesFile);
         $images = json_decode($json, true);
         if (!is_array($images)) {
             return false;
@@ -86,14 +91,14 @@ class GestionStyle {
             $data[] = $s->toArray();
         }
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-        file_put_contents($this->fichierData, $json, LOCK_EX);
+        file_put_contents(self::$dataFile, $json, LOCK_EX);
     }
 
     public function ajouter(string $nom, string $description): StylePhotographique {
         if ($this->nomExiste($nom)) {
             throw new Exception("Un style avec ce nom existe déjà.");
         }
-        $styles = $this->getAll();
+        $styles = $this->AfficherTous();
         $id = $this->calculerNouvelId($styles);
         $nouveauStyle = new StylePhotographique($id, $nom, $description);
         $styles[] = $nouveauStyle;
@@ -102,7 +107,7 @@ class GestionStyle {
     }
 
     public function modifier(int $id, string $nom, string $description): StylePhotographique {
-        $styles = $this->getAll();
+        $styles = $this->AfficherTous();
         $styleAModifier = null;
         foreach ($styles as $s) {
             if ($s->getIdStyle() === $id) {
@@ -123,7 +128,7 @@ class GestionStyle {
     }
 
     public function supprimer(int $id): void {
-        $styles = $this->getAll();
+        $styles = $this->AfficherTous();
         $styleTrouve = false;
         $nouveauxStyles = [];
         foreach ($styles as $s) {

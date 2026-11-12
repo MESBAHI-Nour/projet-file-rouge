@@ -1,7 +1,7 @@
-const API_IMAGES = "http://localhost:8000/backend/api/api_image.php";
-const API_STYLES_FOR_IMAGES = "http://localhost:8000/backend/api/api_style.php";
-const API_PHOTOGRAPHES = "http://localhost:8000/backend/api/api_photographe.php";
-const API_LICENCES = "http://localhost:8000/backend/api/api_licence.php";
+const API_IMAGES = "backend/api/api_image.php";
+const API_STYLES_FOR_IMAGES = "backend/api/api_style.php";
+const API_PHOTOGRAPHES = "backend/api/api_photographe.php";
+const API_LICENCES = "backend/api/api_licence.php";
 
 let stylesDisponibles = [];
 let photographesDisponibles = [];

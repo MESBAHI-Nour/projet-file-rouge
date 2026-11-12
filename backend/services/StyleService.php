@@ -1,16 +1,17 @@
 <?php
-require_once __DIR__ . "/../classes/GestionStyle.php";
+require_once __DIR__ . "/BaseService.php";
+require_once __DIR__ . "/../dao/StyleDAO.php";
 
-class StyleController {
-    private GestionStyle $gestion;
+class StyleService extends BaseService {
+    private StyleDAO $styleDao;
 
     public function __construct() {
-        $this->gestion = new GestionStyle();
+        $this->styleDao = new StyleDAO();
     }
 
     public function listerStyles(?int $id = null): array {
         if ($id !== null) {
-            $style = $this->gestion->getById($id);
+            $style = $this->styleDao->getById($id);
             if ($style === null) {
                 http_response_code(404);
                 return ["erreur" => "Style introuvable."];
@@ -23,7 +24,7 @@ class StyleController {
             ];
         }
 
-        $styles = $this->gestion->getAll();
+        $styles = $this->styleDao->AfficherTous();
         $data = [];
         foreach ($styles as $s) {
             $data[] = [
@@ -48,7 +49,7 @@ class StyleController {
         try {
             $nom = (string)$input["nom_style"];
             $description = (string)$input["description"];
-            $nouveau = $this->gestion->ajouter($nom, $description);
+            $nouveau = $this->styleDao->ajouter($nom, $description);
             http_response_code(201);
             return [
                 "id_style" => $nouveau->getIdStyle(),
@@ -80,7 +81,7 @@ class StyleController {
         try {
             $nom = (string)$input["nom_style"];
             $description = (string)$input["description"];
-            $modifie = $this->gestion->modifier($id, $nom, $description);
+            $modifie = $this->styleDao->modifier($id, $nom, $description);
             http_response_code(200);
             return [
                 "id_style" => $modifie->getIdStyle(),
@@ -104,7 +105,7 @@ class StyleController {
 
     public function supprimerStyle(int $id): array {
         try {
-            $this->gestion->supprimer($id);
+            $this->styleDao->supprimer($id);
             http_response_code(200);
             return ["message" => "Style supprimé avec succès."];
         } catch (Exception $e) {
