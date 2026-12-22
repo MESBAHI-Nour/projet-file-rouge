@@ -1,102 +1,27 @@
 # Réalisation
 
-## Stack technologique
+## État des réalisations documentées
 
-Les technologies et outils suivants ont été sélectionnés pour garantir la performance, la maintenabilité et la rapidité de la plateforme de publication des lauréats de Solicode Tanger.
+Le dépôt contient le cadrage, le backlog initial, la planification du Sprint 0, les documents d'analyse et de conception, ainsi qu'un prototype SPA dans `docs/conception/maquette/index.html`. Le dossier `src/` ne contient qu'un fichier README indiquant qu'il accueillera le code source de l'application. Aucune application backend, base de données ou suite de tests n'est donc documentée à ce stade.
 
-### Technologies backend
+Le prototype est un fichier HTML utilisant HTML, Tailwind CSS v4 chargé via le navigateur et du JavaScript côté client. Il propose des données de démonstration et simule certains parcours ; il ne constitue pas la réalisation de services serveur ou de traitements persistants.
 
-- **PHP et Laravel 13** : framework backend en architecture MVC, fournissant les routes, la validation, la gestion des erreurs (dont la page 404) et le rendu des gabarits Blade.
-- **Architecture 3-tiers / MVC** : séparation entre la présentation, la logique métier et l’accès aux données, avec un **contrôleur mince** qui délègue le traitement à une **classe Service**.
+## Technologies envisagées pour le produit
 
-### Technologies frontend
+La note de stack technique mentionne comme cible PHP 8.5, Laravel 13 et MySQL 8.0, avec Tailwind CSS v4 et Preline UI pour l'interface, Laravel Sanctum pour les besoins d'authentification ou d'API, et PHPUnit pour les tests. Ces éléments sont documentés comme choix de stack, mais leur installation et leur intégration ne sont pas attestées par les fichiers source présents.
 
-- **Gabarits Blade** : moteur de rendu natif de Laravel, utilisé pour structurer l’interface en composants réutilisables et responsives.
-- **HTML5 et CSS3/Tailwind** : mise en page moderne, responsive et adaptée aux différents écrans.
-- **JavaScript** : interactions légères côté navigateur (navigation, menus, confirmations).
+La maquette observée utilise son propre HTML et JavaScript ; le dépôt ne montre pas d'utilisation de Blade, Alpine.js, Sanctum, PHPUnit ou d'accès MySQL. La note de stack cite aussi Kotlin et Android, alors que le cahier des charges exclut une application mobile native du premier périmètre. Ces technologies ne sont donc pas retenues comme des réalisations du MVP dans le présent rapport.
 
-### Base de données
+## Architecture cible
 
-- **MySQL** : système de gestion de base de données relationnelle fiable, utilisé pour stocker les articles, les catégories et les comptes des lauréats.
+Pour la plateforme à développer, l'architecture envisagée sépare :
 
-### Outils et utilitaires externes
+- **Présentation** : interface Web responsive pour la recherche et la gestion des annonces.
+- **Logique applicative** : traitement des règles de recherche, de publication et de modération.
+- **Données** : stockage des comptes, annonces, logements, photos et statuts.
 
-- **Mermaid** : génération des diagrammes de contexte, de cas d’utilisation et de classes à partir d’une syntaxe textuelle.
-- **Git et GitHub CLI (`gh`)** : gestion des versions, branches dédiées par sprint et publication du dépôt.
-- **Agent IA (Antigravity / Copilot)** : skills natifs et règles Always-On pour assister la rédaction et le développement.
-- **Markdown et Marp** : rédaction de la documentation et des diaporamas de restitution.
-- **Node.js** : compilation automatique du rapport modulaire (`concat-chapitres.js`).
+Laravel et MySQL sont proposés dans le document de stack. Les contrôles d'accès, la validation des formulaires, la gestion des photos et les règles de modération devront être conçus et testés avant toute mise en service. Cette architecture est une cible, et non une description d'un système déjà déployé.
 
-## Architecture du système
+## Étapes suivantes
 
-### Architecture MVC
-
-Le modèle MVC répartit l'application en trois rôles :
-
-- **Modèle** : représente les données et les règles qui leur sont liées (articles, catégories, comptes des lauréats).
-- **Vue** : affiche les informations et reçoit les actions de l'utilisateur, au moyen des gabarits Blade.
-- **Contrôleur** : reçoit une action, sollicite la logique métier et transmet le résultat à la vue.
-
-```mermaid
-flowchart LR
-    U[Utilisateur] -->|action| V[Vue Blade]
-    V -->|requête HTTP| C[Contrôleur]
-    C -->|appel| S[Classe Service]
-    S -->|lecture ou modification| M[Modèle Eloquent]
-    M -->|données| S
-    S -->|résultat| C
-    C -->|données à afficher| V
-    V -->|affichage HTML| U
-```
-
-_Figure 1 — Échange MVC : le contrôleur coordonne la vue, le service et le modèle lors d’une requête._
-
-Dans le projet, MVC est fourni par Laravel : les routes associent une URL à un contrôleur. Le contrôleur reste **mince** : il valide l’entrée, appelle une classe Service qui porte le traitement métier, puis retourne une vue Blade ou une réponse d’erreur. Les modèles Eloquent représentent les tables MySQL et les vues Blade produisent le HTML envoyé au navigateur.
-
-### Architecture 3-tiers
-
-Cette architecture sépare l’application en couches qui communiquent de proche en proche :
-
-- **Présentation** : gabarits Blade responsives (HTML5, CSS3/Tailwind, JavaScript) ; envoie les requêtes et affiche les réponses.
-- **Logique métier** : contrôleurs minces et classes Service qui appliquent les règles du projet.
-- **Accès aux données** : modèles Eloquent qui lisent et écrivent dans la base MySQL.
-
-```mermaid
-flowchart TB
-    U[Utilisateur] --> P[Présentation<br/>Blade, HTML5, CSS3/Tailwind, JavaScript]
-    P -->|requête HTTP| C[Contrôleur mince]
-    C --> S[Logique métier<br/>Classe Service]
-    S --> M[Accès aux données<br/>Modèles Eloquent]
-    M <--> D[(Base MySQL)]
-    M -->|résultat| S
-    S -->|résultat| C
-    C -->|vue Blade| P
-    P -->|affichage| U
-```
-
-_Figure 2 — Les trois tiers séparent l’interface, le traitement des opérations et le stockage._
-
-### Architecture globale
-
-Le Blog des Lauréats permet à un lauréat de Solicode Tanger de rédiger, publier et administrer ses articles, et aux apprenants de consulter ces retours d’expérience. L’application est déployée en ligne et repose sur Laravel, Blade et MySQL.
-
-```mermaid
-flowchart LR
-    U[Utilisateur<br/>lauréat ou apprenant] <-->|interface| UI[Navigateur<br/>gabarits Blade]
-    UI -->|requête HTTP| R[Routes Laravel<br/>routes/web.php]
-    R --> C[Contrôleur mince<br/>ArticleController]
-    C --> S[Classe Service<br/>ArticleService]
-    S --> M[Modèle Eloquent<br/>Article, Catégorie, Lauréat]
-    M <--> D[(Base MySQL)]
-    S -->|résultat ou erreur 404| C
-    C -->|vue Blade| UI
-```
-
-_Figure 3 — Architecture globale du Blog des Lauréats._
-
-Le parcours d’une requête est le suivant :
-
-1. Le navigateur demande l’URL d’un article (`/articles/{slug}`).
-2. La route Laravel transmet la requête à `ArticleController`, qui reste mince et délègue le travail à `ArticleService`.
-3. Le service lit l’article via le modèle Eloquent, puis déclenche une erreur 404 si l’article n’existe pas ou n’est pas publié.
-4. Le contrôleur transmet les données à la vue Blade, qui renvoie la page HTML consultable.
+Avant de présenter le MVP comme réalisé, il reste à confirmer la stack, initialiser le code de l'application, définir le schéma de données, connecter les parcours à des services réels et tester les scénarios prioritaires, notamment la recherche, le dépôt, la modération et la mise à jour de disponibilité.

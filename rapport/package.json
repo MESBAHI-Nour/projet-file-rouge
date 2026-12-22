@@ -1,10 +1,10 @@
 {
-  "name": "rapport-blog-laureats",
+  "name": "rapport-logement-etudiant",
   "version": "1.0.0",
-  "description": "Compilation modulaire du rapport de projet pour le Blog des laureats",
+  "description": "Compilation modulaire du rapport de la Plateforme de Logement Étudiant",
   "main": "concat-chapitres.js",
   "scripts": {
-    "build": "node concat-chapitres.js --title \"Rapport de Projet : Blog des Lauréats\""
+    "build": "node concat-chapitres.js --title \"Rapport de Projet : Plateforme de Logement Étudiant\""
   },
   "keywords": [
     "solicode",

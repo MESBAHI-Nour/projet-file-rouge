@@ -1,65 +1,55 @@
 # Diagramme de cas d’utilisation
 
-Le diagramme de cas d’utilisation présente les acteurs du Blog des Lauréats et les actions qu’ils peuvent réaliser.
+Le diagramme synthétise les fonctions envisagées dans la note de cadrage, le parcours utilisateur et le Product Backlog initial. Il représente le périmètre fonctionnel proposé pour le MVP ; il ne signifie pas que chacune de ces fonctions est déjà développée.
 
 ## Acteurs
 
-- **Apprenant** : consulte et lit les articles publiés par les lauréats.
-- **Lauréat** : rédige, publie et administre ses propres articles.
-- **Administrateur** : gère les catégories et modère l’ensemble des articles.
+- **Étudiant** : recherche des logements, consulte les annonces et contacte leur auteur.
+- **Propriétaire ou agence** : crée un compte et dépose, modifie ou retire ses annonces.
+- **Administrateur** : examine et modère les annonces, et gère les comptes selon les règles retenues.
+
+Un visiteur peut consulter les annonces publiques sans compte, selon le parcours proposé.
 
 ## Diagramme
 
 ```mermaid
 flowchart LR
-    Apprenant["👤<br/><b>Apprenant</b>"]
-    Laureat["👤<br/><b>Lauréat</b>"]
-    Admin["👤<br/><b>Administrateur</b>"]
+    Etudiant["Étudiant"]
+    Annonceur["Propriétaire / agence"]
+    Admin["Administrateur"]
 
-    subgraph System ["Blog des Lauréats"]
-        direction TB
-
-        subgraph Consultation ["Consultation des articles"]
-            UC_Liste(["Consulter la liste des articles"])
-            UC_Detail(["Lire le détail d'un article"])
-        end
-
-        subgraph Redaction ["Rédaction des articles"]
-            UC_Rediger(["Rédiger un article"])
-            UC_Publier(["Publier ou dépublier un article"])
-            UC_Modifier(["Modifier un article"])
-            UC_Supprimer(["Supprimer un article"])
-        end
-
-        subgraph Administration ["Administration"]
-            UC_Categories(["Gérer les catégories"])
-            UC_Moderer(["Modérer les articles"])
-        end
+    subgraph Plateforme["Plateforme de Logement Étudiant"]
+        Recherche(["Rechercher et filtrer des logements"])
+        Liste(["Consulter les annonces publiées"])
+        Detail(["Consulter le détail et la localisation"])
+        Contact(["Contacter l'annonceur"])
+        Inscription(["Créer un compte / se connecter"])
+        Deposer(["Déposer une annonce"])
+        Gerer(["Modifier ou retirer ses annonces"])
+        Disponibilite(["Mettre à jour la disponibilité"])
+        Moderer(["Accepter ou refuser une annonce"])
+        Comptes(["Gérer les comptes"])
     end
 
-    Apprenant --- UC_Liste
-    Apprenant --- UC_Detail
+    Etudiant --> Recherche
+    Etudiant --> Liste
+    Etudiant --> Detail
+    Etudiant --> Contact
 
-    Laureat --- UC_Liste
-    Laureat --- UC_Detail
-    Laureat --- UC_Rediger
-    Laureat --- UC_Publier
-    Laureat --- UC_Modifier
-    Laureat --- UC_Supprimer
+    Annonceur --> Inscription
+    Annonceur --> Deposer
+    Annonceur --> Gerer
+    Annonceur --> Disponibilite
 
-    Admin --- UC_Categories
-    Admin --- UC_Moderer
+    Admin --> Moderer
+    Admin --> Comptes
 
-    UC_Detail -.->|«include»| UC_Liste
-    UC_Publier -.->|«include»| UC_Rediger
+    Recherche --> Liste
+    Liste --> Detail
+    Detail --> Contact
+    Deposer --> Moderer
 ```
 
-_Figure : Cas d’utilisation du Blog des Lauréats._
+_Figure — Fonctions principales envisagées pour les rôles de la plateforme._
 
-## Lecture du diagramme
-
-- La consultation est ouverte aux apprenants et aux lauréats : la liste des articles mène au détail de chaque article.
-- La rédaction est réservée aux lauréats, qui ne gèrent que leurs propres articles.
-- L’administrateur intervient sur les catégories et sur la modération de l’ensemble du contenu.
-
-Le premier sprint couvre la consultation du détail d’un article tel que décrit dans `sprints/sprints.md`.
+La relation entre dépôt et modération représente le flux proposé dans le backlog : une annonce est soumise à validation et n'est rendue publique qu'après acceptation. Les règles de publication et les droits précis restent à spécifier avant le développement.

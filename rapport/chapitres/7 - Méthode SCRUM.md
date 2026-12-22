@@ -1,25 +1,11 @@
-# Méthode SCRUM
+# Méthode Scrum
 
-## La méthode SCRUM
+Scrum est le cadre de travail agile retenu pour organiser le projet en périodes de travail limitées, appelées sprints. Le Product Backlog regroupe les besoins sous forme de récits utilisateurs et les classe selon leur valeur et leur priorité. Avant d'intégrer une fonctionnalité à un sprint, ses critères d'acceptation doivent être précisés.
 
-La méthodologie Scrum est une méthodologie agile qui permet de gérer un projet de manière flexible et collaborative, en favorisant la livraison progressive de fonctionnalités. Elle repose sur l’itération, la priorisation des tâches et la communication régulière entre les membres de l’équipe. Dans le cadre du projet Blog des Lauréats, nous avons organisé le travail selon les principes de Scrum, ce qui nous a permis de mieux planifier, suivre et livrer les différentes fonctionnalités de manière efficace.
+## Application au projet
 
+Le backlog initial répartit les besoins en six ensembles : recherche, détails et contact, comptes annonceurs, publication des annonces, administration et qualité d'expérience. Les récits sont priorisés avec MoSCoW (Must Have, Should Have, Could Have et Won't Have). Les estimations en points sont indicatives et relatives ; elles ne représentent pas une durée.
 
+Le Sprint 0 est planifié sur dix jours ouvrés. Son objectif est de préparer le développement : comprendre les utilisateurs, délimiter le MVP, organiser le backlog, concevoir le parcours et l'interface, puis identifier les décisions techniques nécessaires. Les dates de début et de fin ne sont pas encore renseignées dans le plan.
 
-*Figure : La méthode SCRUM*
-
-**Principe Scrum :**
-
-- **Transparence** : visibilité complète sur les tâches, les objectifs et l’avancement du projet pour toute l’équipe.
-- **Inspection** : évaluation régulière à la fin de chaque sprint afin d’identifier les erreurs, les blocages et les axes d’amélioration.
-- **Adaptation** : ajustement du plan de travail en fonction des retours et des résultats obtenus lors des sprints.
-
-**Organisation du projet en sprints :**
-
-### Sprint 1 : Initialisation, cadrage et première fonctionnalité Laravel
-
-- **Statut** : actif.
-- **Objectif** : initialiser le dépôt distant avec GitHub CLI, outiller l’environnement avec un Agent IA et un catalogue de missions, cadrer le projet sous gouvernance Scrum, modéliser le contexte et les cas d’utilisation avec Mermaid, structurer le Product Backlog dans `issues/`, puis développer sous Laravel la page de consultation détaillée d’un article.
-- **Travaux réalisés** : mise en place du dépôt et des dossiers du projet, formalisation du flux de travail, planification du sprint, modélisation fonctionnelle et première implémentation de la consultation d’un article avec un gabarit Blade responsive et la gestion de l’erreur 404.
-
-Les sprints suivants seront ajoutés au fil des sessions de planification, conformément au suivi tenu dans le dossier `sprints/`.
+Les documents disponibles ne définissent pas nominativement les rôles Scrum et ne fournissent pas de compte rendu de cérémonies ou de sprint achevé. Les revues et rétrospectives devront servir à inspecter les livrables, recueillir les retours et adapter les priorités lors des sprints suivants.

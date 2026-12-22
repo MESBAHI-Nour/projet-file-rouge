@@ -1,58 +1,65 @@
 # Diagramme de classes
 
-Le diagramme de classes décrit les entités principales du Blog des Lauréats : le lauréat qui rédige les articles, l’article publié et la catégorie qui le classe.
+Le diagramme propose un modèle conceptuel pour les fonctions du backlog : un annonceur gère des annonces de logement, tandis qu'un étudiant peut enregistrer des favoris et contacter l'annonceur. Il s'agit d'une proposition de conception, pas d'un schéma technique déjà implémenté.
 
 ```mermaid
 classDiagram
-    direction TB
+    direction LR
 
-    class Laureat {
-        -int id
-        -string nom
-        -string email
-        -string motDePasse
-        -string role
-        -string bio
-        -datetime createdAt
-        +getNomComplet() string
-        +getArticles() List~Article~
+    class Utilisateur {
+        +int id
+        +string nom
+        +string email
+        +string role
     }
 
-    class Article {
-        -int id
-        -string titre
-        -string slug
-        -text contenu
-        -string statut
-        -int auteurId
-        -int categorieId
-        -datetime publieLe
-        +getAuteur() Laureat
-        +getCategorie() Categorie
-        +publier() void
-        +depublier() void
+    class Annonce {
+        +int id
+        +string titre
+        +string description
+        +decimal prix
+        +string typeLogement
+        +string statutPublication
+        +string disponibilite
+        +datetime miseAJourDisponibilite
+        +soumettre()
+        +modifier()
+        +retirer()
     }
 
-    class Categorie {
-        -int id
-        -string nom
-        -string slug
-        +getArticles() List~Article~
+    class Logement {
+        +int id
+        +string ville
+        +string quartier
+        +string localisation
+        +string conditions
     }
 
-    Laureat "1" --> "0..*" Article : rédige
-    Categorie "1" --> "0..*" Article : classe
+    class Photo {
+        +int id
+        +string url
+        +string texteAlternatif
+    }
+
+    class Favori {
+        +int utilisateurId
+        +int annonceId
+        +datetime ajouteLe
+    }
+
+    Utilisateur "1" --> "0..*" Annonce : publie
+    Annonce "1" --> "1" Logement : décrit
+    Annonce "1" --> "0..*" Photo : illustre
+    Utilisateur "1" --> "0..*" Favori : enregistre
+    Favori "*" --> "1" Annonce : concerne
 ```
 
-## Description des classes
+## Entités et relations
 
-- **Lauréat** : compte de l’auteur, identifié par son nom, son adresse électronique et son rôle. Un lauréat peut rédiger plusieurs articles.
-- **Article** : contenu rédigé par un lauréat. Il possède un titre, un identifiant lisible (`slug`), un contenu, un statut (brouillon ou publié), une date de publication, ainsi qu’un auteur et une catégorie.
-- **Catégorie** : classement thématique des articles (par exemple : développement web, mobile, insertion professionnelle).
+- **Utilisateur** représente un étudiant, un annonceur ou un administrateur. Les informations de compte et les rôles exacts restent à définir.
+- **Annonce** porte les informations de publication, le prix, le type, le statut et la disponibilité. Le statut de publication doit distinguer au minimum une annonce en attente, acceptée ou refusée ; une annonce peut également être retirée ou signalée indisponible.
+- **Logement** regroupe la localisation et les conditions propres au bien. La précision de l'adresse affichée publiquement reste à décider.
+- **Photo** rattache des images descriptives à une annonce.
+- **Favori** matérialise la fonction d'enregistrement proposée dans le backlog comme élément « Should Have ».
 
-## Relations
-
-- Un **lauréat** rédige de zéro à plusieurs **articles** ; chaque article possède exactement un auteur.
-- Une **catégorie** classe de zéro à plusieurs **articles** ; chaque article appartient à une catégorie.
-
-Ces classes correspondent aux modèles Eloquent manipulés par les classes Service de l’application, la consultation d’un article publié étant la fonctionnalité livrée lors du premier sprint.
+Un annonceur peut publier plusieurs annonces, mais chaque annonce est rattachée à un annonceur et décrit un logement. Une annonce peut contenir plusieurs photos. Un étudiant peut enregistrer plusieurs annonces en favoris. Les autres fonctionnalités de gestion et de contact devront être détaillées lors de la conception technique.
