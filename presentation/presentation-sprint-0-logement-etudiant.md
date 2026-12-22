@@ -427,31 +427,37 @@ La **Plateforme de Logement Étudiant** est un projet de plateforme web qui vise
 
 <div class="eyebrow">06 · Stack technique</div>
 
-# Technologies du prototype et cible proposée
+# Stack technique retenue pour le projet
 
 <div class="grid2">
   <div class="card">
-    <span class="tag">Utilisé dans le prototype</span>
-    <h3>Frontend de démonstration</h3>
+    <span class="tag">Backend & données</span>
+    <h3>Logique métier et stockage</h3>
     <ul>
-      <li><strong>HTML5 :</strong> structure des interfaces.</li>
-      <li><strong>Tailwind CSS v4 :</strong> styles et responsive design.</li>
-      <li><strong>JavaScript Vanilla :</strong> navigation SPA et interactions de démonstration.</li>
-      <li><strong>Hash Routing :</strong> navigation entre les vues.</li>
+      <li><strong>PHP 8.5 :</strong> langage côté serveur.</li>
+      <li><strong>Laravel 13 :</strong> framework backend, routes, contrôleurs, modèles et logique métier.</li>
+      <li><strong>MySQL 8.0 :</strong> stockage des utilisateurs, logements, annonces, favoris et demandes.</li>
     </ul>
   </div>
   <div class="card">
-    <span class="tag">Proposition à valider</span>
-    <h3>Architecture cible possible</h3>
+    <span class="tag">Frontend & interface</span>
+    <h3>Expérience utilisateur</h3>
     <ul>
-      <li><strong>React :</strong> interface SPA maintenable.</li>
-      <li><strong>Tailwind CSS :</strong> système de styles.</li>
-      <li><strong>Laravel :</strong> API et logique métier.</li>
-      <li><strong>MySQL :</strong> utilisateurs, annonces et demandes.</li>
-      <li><strong>Laravel Sanctum :</strong> gestion de l'authentification API.</li>
+      <li><strong>Tailwind CSS v4 :</strong> styles, responsive design et design tokens.</li>
+      <li><strong>Preline UI :</strong> composants d'interface réutilisables.</li>
+      <li><strong>Alpine.js :</strong> interactions légères côté navigateur.</li>
     </ul>
   </div>
 </div>
+<div class="card" style="margin-top:16px">
+  <span class="tag">Sécurité, API & qualité</span>
+  <div class="grid3">
+    <div><h3>Sécurité native Laravel</h3><p class="small">Validation des données, authentification, autorisations et protection CSRF.</p></div>
+    <div><h3>Laravel Sanctum</h3><p class="small">Sécurisation de l'accès aux routes API et gestion de l'authentification par jetons si nécessaire.</p></div>
+    <div><h3>PHPUnit</h3><p class="small">Tests automatisés des fonctionnalités et des règles métier.</p></div>
+  </div>
+</div>
+
 
 ---
 
