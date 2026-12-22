@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Prototype SPA de plateforme de logement étudiant à Tanger.">
+  <title>Logement Étudiant — Plateforme de démonstration</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-brand-50: #f0fdfa;
+      --color-brand-100: #ccfbf1;
+      --color-brand-200: #99f6e4;
+      --color-brand-600: #0d9488;
+      --color-brand-700: #0f766e;
+      --color-brand-800: #115e59;
+      --color-brand-900: #134e4a;
+      --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+      --shadow-soft: 0 12px 40px rgba(15, 23, 42, .08);
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
+    .hero-pattern { background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px); background-size: 22px 22px; }
+    .map-grid { background-color:#e8f3f0; background-image:linear-gradient(28deg,transparent 46%,rgba(255,255,255,.95) 47%,rgba(255,255,255,.95) 52%,transparent 53%),linear-gradient(112deg,transparent 44%,rgba(255,255,255,.95) 45%,rgba(255,255,255,.95) 50%,transparent 51%),linear-gradient(rgba(15,118,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(15,118,110,.07) 1px,transparent 1px); background-size:150px 130px,170px 150px,34px 34px,34px 34px; }
+    .view-enter { animation: viewEnter .18s ease-out; }
+    @keyframes viewEnter { from { opacity: .55; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="bg-brand-900 px-4 py-2 text-center text-xs font-medium text-white sm:text-sm">Prototype SPA · Comptes et annonces fictifs · Navigation sans rechargement</div>
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8" aria-label="Navigation principale">
+      <a href="#/accueil" data-route="/accueil" class="flex shrink-0 items-center gap-3" aria-label="Logement Étudiant, accueil">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white shadow-sm"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" stroke-linejoin="round"/></svg></span>
+        <span class="leading-tight"><span class="block text-base font-extrabold tracking-tight text-slate-900">Logement <span class="text-brand-700">Étudiant</span></span><span class="block text-[11px] font-medium text-slate-500">Trouver son chez-soi</span></span>
+      </a>
+      <div class="hidden items-center gap-6 md:flex" id="desktop-nav">
+        <a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="text-sm font-medium text-slate-600 hover:text-brand-700">Trouver un logement</a>
+        <a href="#/accueil#fonctionnement" data-route="/accueil" data-scroll="fonctionnement" class="text-sm font-medium text-slate-600 hover:text-brand-700">Comment ça marche</a>
+      </div>
+      <div class="flex items-center gap-2" id="nav-actions">
+        <a href="#/connexion" data-route="/connexion" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:px-4">Connexion</a>
+        <a href="#/connexion" data-route="/connexion" class="hidden rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-800 sm:inline-flex">Déposer une annonce</a>
+      </div>
+      <button id="mobile-menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden" aria-label="Afficher le menu" aria-expanded="false"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+      <a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700">Trouver un logement</a>
+      <a href="#/accueil#fonctionnement" data-route="/accueil" data-scroll="fonctionnement" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700">Comment ça marche</a>
+      <a href="#/connexion" data-route="/connexion" class="block rounded-lg px-3 py-2 text-sm font-medium text-brand-700">Connexion / Créer un compte</a>
+    </div>
+  </header>
+
+  <main id="app" class="min-h-[65vh]" aria-live="polite"></main>
+
+  <footer class="mt-12 bg-slate-900 text-slate-300">
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div><div class="text-base font-extrabold text-white">Logement <span class="text-teal-400">Étudiant</span></div><p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">Une plateforme de démonstration pour faciliter la recherche de logements étudiants à Tanger.</p></div>
+      <div><h2 class="text-sm font-bold text-white">Navigation</h2><div class="mt-3 flex flex-col gap-2 text-sm text-slate-400"><a href="#/accueil" data-route="/accueil" class="hover:text-white">Accueil</a><a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="hover:text-white">Logements</a><a href="#/connexion" data-route="/connexion" class="hover:text-white">Connexion</a></div></div>
+      <div><h2 class="text-sm font-bold text-white">Prototype</h2><p class="mt-3 text-sm leading-6 text-slate-400">Les annonces, comptes, demandes et statistiques affichés sont fictifs. Aucune transaction ni réservation réelle n'est effectuée.</p></div>
+    </div>
+    <div class="border-t border-slate-800"><div class="mx-auto max-w-7xl px-4 py-4 text-xs text-slate-500 sm:px-6 lg:px-8">© 2026 — Plateforme de Logement Étudiant · Maquette SPA</div></div>
+  </footer>
+
+  <script>
+    // SPA de démonstration : navigation par hash, sans changement de page HTML.
+    // L'authentification et les actions sont simulées côté navigateur uniquement.
+    const app = document.getElementById('app');
+    const navActions = document.getElementById('nav-actions');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+    const accounts = {
+      student: { email: 'etudiant@demo.ma', password: 'Etudiant123!', role: 'student', name: 'Yasmine' },
+      owner: { email: 'proprietaire@demo.ma', password: 'Proprio123!', role: 'owner', name: 'Karim' }
+    };
+
+    const listings = [
+      { id: 1, type: 'Studio', title: 'Studio meublé à Malabata', area: 'Malabata', city: 'Tanger', price: 2400, status: 'Disponibilité à confirmer', image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=85', alt: 'Studio meublé lumineux', description: 'Un studio indépendant présenté comme un espace pratique pour un étudiant. Il comprend une pièce principale, un coin cuisine et des rangements. Les équipements et la disponibilité doivent être confirmés auprès de l’annonceur.', features: ['Meublé (à confirmer)', 'Coin cuisine (à confirmer)', 'Espace de rangement', 'Salle de bain (à confirmer)'] },
+      { id: 2, type: 'Chambre', title: 'Chambre en colocation', area: 'Centre-ville', city: 'Tanger', price: 1300, status: 'À vérifier', image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1000&q=85', alt: 'Chambre en colocation', description: 'Une chambre proposée dans un logement partagé. Les règles de colocation, les charges et les espaces communs sont à confirmer avant toute visite.', features: ['Chambre meublée (à confirmer)', 'Cuisine partagée (à confirmer)', 'Accès aux espaces communs', 'Charges à confirmer'] },
+      { id: 3, type: 'Appartement', title: 'Appartement proche des campus', area: 'Mesnana', city: 'Tanger', price: 3200, status: 'Disponibilité à confirmer', image: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1000&q=85', alt: 'Appartement clair et moderne', description: 'Un appartement présenté comme adapté à une colocation étudiante. La capacité, le mobilier, les frais et les conditions de location restent à confirmer.', features: ['Plusieurs pièces', 'Cuisine équipée (à confirmer)', 'Proche des transports (à confirmer)', 'Charges à confirmer'] }
+    ];
+
+    const state = {
+      user: null,
+      favorites: new Set([1, 2]),
+      requests: [
+        { listing: 'Studio meublé · Malabata', date: '18/12/2026', owner: 'Propriétaire démo', status: 'Réponse reçue' },
+        { listing: 'Chambre · Centre-ville', date: '20/12/2026', owner: 'Annonceur démo', status: 'En attente' }
+      ],
+      ownerListings: [
+        { id: 1, title: 'Studio meublé — Malabata', price: 2400, area: 'Malabata', status: 'Visible (exemple)' },
+        { id: 2, title: 'Chambre en colocation — Centre-ville', price: 1300, area: 'Centre-ville', status: 'À vérifier (exemple)' }
+      ]
+    };
+
+    const icon = (path) => `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${path}</svg>`;
+    const safe = (value) => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const money = value => `${Number(value).toLocaleString('fr-FR')} DH`;
+
+    function route() {
+      const hash = window.location.hash.replace(/^#\/?/, '');
+      const [path, query = ''] = hash.split('?');
+      return { path: path || 'accueil', params: new URLSearchParams(query) };
+    }
+
+    function go(path) {
+      const next = `#/${path.replace(/^\//, '')}`;
+      if (window.location.hash === next) render(); else window.location.hash = next;
+      mobileMenu.classList.add('hidden');
+      mobileMenuButton.setAttribute('aria-expanded', 'false');
+    }
+
+    function updateNav() {
+      if (!state.user) {
+        navActions.innerHTML = `<a href="#/connexion" data-route="/connexion" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:px-4">Connexion</a><a href="#/connexion" data-route="/connexion" class="hidden rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-800 sm:inline-flex">Déposer une annonce</a>`;
+      } else {
+        const isStudent = state.user.role === 'student';
+        const routePath = isStudent ? '/etudiant' : '/proprietaire';
+        navActions.innerHTML = `<a href="#${routePath}" data-route="${routePath}" class="hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-brand-800 hover:bg-brand-50 sm:inline-flex">Mon espace</a><span class="hidden text-xs text-slate-500 sm:inline">${safe(state.user.name)}</span><button type="button" data-action="logout" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Déconnexion</button>`;
+      }
+    }
+
+    function listingCard(item) {
+      const isFav = state.favorites.has(item.id);
+      const typeColor = item.type === 'Studio' ? 'bg-emerald-50 text-emerald-700' : item.type === 'Chambre' ? 'bg-sky-50 text-sky-700' : 'bg-amber-50 text-amber-800';
+      return `<article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+        <div class="relative"><img src="${item.image}" alt="${safe(item.alt)}" class="h-52 w-full object-cover"><button type="button" data-action="favorite" data-id="${item.id}" aria-label="${isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-xl shadow-sm hover:bg-white">${isFav ? '♥' : '♡'}</button></div>
+        <div class="p-5"><div class="flex items-center justify-between gap-3"><span class="rounded-full px-2.5 py-1 text-xs font-bold ${typeColor}">${item.type}</span><span class="text-right text-[11px] text-slate-500">${item.status}</span></div><h3 class="mt-3 text-lg font-extrabold text-slate-900">${safe(item.title)}</h3><p class="mt-1 text-sm text-slate-500">${safe(item.area)} · ${safe(item.city)}</p><div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-4"><p class="text-xl font-extrabold text-brand-800">${money(item.price)} <span class="text-xs font-medium text-slate-500">/ mois</span></p><a href="#/annonce/${item.id}" data-route="/annonce/${item.id}" class="rounded-lg bg-brand-50 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-brand-100">Voir détails →</a></div></div>
+      </article>`;
+    }
+
+    function renderHome() {
+      return `<div class="view-enter">
+        <section class="relative overflow-hidden bg-brand-900 text-white"><div class="hero-pattern absolute inset-0 opacity-60"></div><div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24"><div><span class="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-teal-100">Logement étudiant · Tanger</span><h1 class="mt-5 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Trouve un logement qui te ressemble.</h1><p class="mt-5 max-w-xl text-base leading-7 text-teal-50/90">Découvre des chambres, studios et appartements à Tanger. Consulte les informations et contacte directement l'annonceur.</p><div class="mt-8 flex flex-wrap gap-3"><a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="rounded-lg bg-white px-5 py-3 text-sm font-bold text-brand-900 shadow-sm hover:bg-teal-50">Explorer les logements →</a><a href="#/connexion" data-route="/connexion" class="rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Déposer une annonce</a></div><div class="mt-9 flex flex-wrap gap-7 text-sm text-teal-100"><div><strong class="block text-2xl font-extrabold text-white">Tanger</strong><span>Ville pilote</span></div><div><strong class="block text-2xl font-extrabold text-white">3 types</strong><span>Chambre, studio, appartement</span></div><div><strong class="block text-2xl font-extrabold text-white">Simple</strong><span>Recherche centralisée</span></div></div></div><div class="relative"><div class="absolute -inset-3 rounded-[2rem] bg-teal-300/10 blur-2xl"></div><div class="relative rounded-3xl border border-white/20 bg-white p-3 shadow-2xl"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85" alt="Intérieur lumineux d'un studio meublé" class="h-64 w-full rounded-2xl object-cover sm:h-80"><div class="flex items-center justify-between gap-4 p-4"><div><p class="text-sm font-extrabold text-slate-900">Studio meublé à Malabata</p><p class="mt-1 text-xs text-slate-500">Exemple d'annonce · Tanger</p></div><div class="text-right"><p class="text-lg font-extrabold text-brand-800">2 400 DH</p><p class="text-xs text-slate-500">par mois</p></div></div></div></div></div></section>
+        <section class="relative z-10 mx-auto -mt-7 max-w-6xl px-4 sm:px-6 lg:px-8"><form id="search-form" class="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-soft sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:p-5"><div><label for="search-city" class="mb-1.5 block text-xs font-bold text-slate-700">Ville ou quartier</label><input id="search-city" name="city" value="Tanger" class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm" placeholder="Ex. : Malabata"></div><div><label for="search-type" class="mb-1.5 block text-xs font-bold text-slate-700">Type de logement</label><select id="search-type" name="type" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm"><option value="">Tous les types</option><option>Chambre</option><option>Studio</option><option>Appartement</option></select></div><div><label for="search-budget" class="mb-1.5 block text-xs font-bold text-slate-700">Budget mensuel</label><select id="search-budget" name="budget" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm"><option value="">Tout budget</option><option value="1500">Moins de 1 500 DH</option><option value="2500">1 500 à 2 500 DH</option><option value="2501">Plus de 2 500 DH</option></select></div><button type="submit" class="self-end rounded-lg bg-brand-700 px-6 py-3 text-sm font-bold text-white hover:bg-brand-800">Rechercher</button></form><p class="mt-2 text-center text-xs text-slate-500">Recherche illustrative sur les annonces de démonstration.</p></section>
+        <section id="logements" class="mx-auto max-w-7xl scroll-mt-28 px-4 py-14 sm:px-6 lg:px-8 lg:py-16"><div class="flex flex-wrap items-end justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-[.16em] text-brand-700">Sélection de démonstration</span><h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">Logements à découvrir</h2><p class="mt-2 text-sm text-slate-500">Des exemples pour visualiser les futures annonces de la plateforme.</p></div><span id="listing-count" class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800">3 annonces fictives</span></div><div id="listing-grid" class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">${listings.map(listingCard).join('')}</div><p id="no-results" class="mt-6 hidden rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Aucun logement ne correspond à ces critères. Essaie d'élargir ta recherche.</p></section>
+        <section id="fonctionnement" class="scroll-mt-28 bg-white py-14"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="max-w-2xl"><span class="text-xs font-bold uppercase tracking-[.16em] text-brand-700">Comment ça marche</span><h2 class="mt-2 text-3xl font-extrabold">Une recherche en trois étapes</h2><p class="mt-2 text-sm leading-6 text-slate-500">Un parcours simple pour mieux préparer sa recherche de logement.</p></div><div class="mt-8 grid gap-5 md:grid-cols-3"><div class="rounded-2xl border border-slate-200 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 font-extrabold text-brand-800">01</span><h3 class="mt-4 font-extrabold">Recherche</h3><p class="mt-2 text-sm leading-6 text-slate-500">Choisis un quartier, un type de logement et un budget.</p></div><div class="rounded-2xl border border-slate-200 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 font-extrabold text-brand-800">02</span><h3 class="mt-4 font-extrabold">Vérification</h3><p class="mt-2 text-sm leading-6 text-slate-500">Consulte les détails et confirme la disponibilité avec l'annonceur.</p></div><div class="rounded-2xl border border-slate-200 p-6"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 font-extrabold text-brand-800">03</span><h3 class="mt-4 font-extrabold">Contact</h3><p class="mt-2 text-sm leading-6 text-slate-500">Prends contact pour poser tes questions et organiser une visite.</p></div></div></div></section>
+        <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"><div class="flex flex-col items-start justify-between gap-5 rounded-3xl bg-brand-50 p-7 sm:flex-row sm:items-center sm:p-10"><div><h2 class="text-2xl font-extrabold text-brand-900">Tu proposes un logement ?</h2><p class="mt-2 max-w-xl text-sm leading-6 text-brand-800">Crée ton espace annonceur pour présenter tes logements aux étudiants.</p></div><a href="#/connexion?role=owner" data-route="/connexion?role=owner" class="rounded-lg bg-brand-700 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">Accéder à l'espace propriétaire →</a></div></section>
+      </div>`;
+    }
+
+    function renderLogin(params) {
+      const role = params.get('role');
+      const preset = role === 'owner' ? accounts.owner : role === 'student' ? accounts.student : null;
+      return `<div class="view-enter mx-auto grid min-h-[75vh] max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_.9fr] lg:px-8"><section class="hidden lg:block"><div class="inline-flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white">⌂</span><span class="text-base font-extrabold">Logement <span class="text-brand-700">Étudiant</span></span></div><div class="mt-12"><span class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800">Bienvenue sur votre espace</span><h1 class="mt-5 max-w-xl text-4xl font-extrabold leading-tight tracking-tight">Un logement plus proche de tes besoins.</h1><p class="mt-4 max-w-lg text-base leading-7 text-slate-600">Connecte-toi pour retrouver tes favoris, suivre tes demandes ou gérer tes annonces.</p><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1100&q=85" alt="Intérieur chaleureux d'un logement" class="mt-8 h-72 w-full rounded-3xl object-cover shadow-soft"></div></section><section class="mx-auto w-full max-w-lg"><div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8"><a href="#/accueil" data-route="/accueil" class="text-xs font-semibold text-slate-500 hover:text-brand-700">← Retour à l'accueil</a><h2 class="mt-5 text-2xl font-extrabold tracking-tight">Connexion</h2><p class="mt-2 text-sm leading-6 text-slate-500">Connecte-toi avec un compte de démonstration pour accéder à ton espace.</p><form id="login-form" class="mt-7 space-y-4" novalidate><div><label for="email" class="mb-1.5 block text-sm font-semibold text-slate-700">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required value="${preset ? preset.email : ''}" placeholder="nom@exemple.ma" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-4 focus:ring-brand-100"></div><div><label for="password" class="mb-1.5 block text-sm font-semibold text-slate-700">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required value="${preset ? preset.password : ''}" placeholder="Votre mot de passe" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-4 focus:ring-brand-100"></div><p id="login-message" class="hidden rounded-lg bg-rose-50 px-3 py-2.5 text-sm font-medium text-rose-700" role="alert"></p><button type="submit" class="w-full rounded-xl bg-brand-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800">Se connecter</button></form><div class="my-6 flex items-center gap-3"><span class="h-px flex-1 bg-slate-200"></span><span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Comptes de démonstration</span><span class="h-px flex-1 bg-slate-200"></span></div><div class="space-y-3"><div class="rounded-2xl border border-slate-200 p-4"><div class="flex items-center justify-between gap-2"><div><p class="text-sm font-extrabold">Compte étudiant</p><p class="mt-1 text-xs text-slate-500">Favoris et suivi des demandes</p></div><span class="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-sky-700">Étudiant</span></div><div class="mt-3 space-y-1 text-xs text-slate-600"><p><strong>E-mail :</strong> ${accounts.student.email}</p><p><strong>Mot de passe :</strong> ${accounts.student.password}</p></div><button type="button" data-action="quick-login" data-role="student" class="mt-3 w-full rounded-lg border border-brand-700 px-3 py-2.5 text-xs font-bold text-brand-800 hover:bg-brand-50">Entrer comme étudiant</button></div><div class="rounded-2xl border border-slate-200 p-4"><div class="flex items-center justify-between gap-2"><div><p class="text-sm font-extrabold">Compte propriétaire</p><p class="mt-1 text-xs text-slate-500">Annonces et demandes reçues</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">Propriétaire</span></div><div class="mt-3 space-y-1 text-xs text-slate-600"><p><strong>E-mail :</strong> ${accounts.owner.email}</p><p><strong>Mot de passe :</strong> ${accounts.owner.password}</p></div><button type="button" data-action="quick-login" data-role="owner" class="mt-3 w-full rounded-lg border border-brand-700 px-3 py-2.5 text-xs font-bold text-brand-800 hover:bg-brand-50">Entrer comme propriétaire</button></div></div><p class="mt-5 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900"><strong>Important :</strong> cette connexion est une simulation locale. Les identifiants sont visibles dans le code et ne constituent pas une authentification sécurisée.</p></div><p class="mt-5 text-center text-xs text-slate-400">Prototype UI · Données fictives uniquement.</p></section></div>`;
+    }
+
+    function renderDetail(id) {
+      const item = listings.find(listing => listing.id === Number(id)) || listings[0];
+      return `<div class="view-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12"><div class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500"><a href="#/accueil" data-route="/accueil" class="hover:text-brand-700">Accueil</a><span>/</span><a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="hover:text-brand-700">Logements</a><span>/</span><span class="text-slate-800">Détail de l'annonce</span></div><div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><span class="inline-flex rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800">Annonce de démonstration</span><h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">${safe(item.title)}</h1><p class="mt-2 text-sm text-slate-500">⌖ ${safe(item.area)}, ${safe(item.city)} · Emplacement indicatif</p></div><a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">← Retour aux annonces</a></div><div class="mt-8 grid gap-3 md:grid-cols-[1.5fr_.75fr]"><img src="${item.image}" alt="${safe(item.alt)}" class="h-72 w-full rounded-2xl object-cover md:h-[430px]"><div class="grid grid-cols-2 gap-3 md:grid-cols-1"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=80" alt="Pièce intérieure" class="h-36 w-full rounded-2xl object-cover md:h-[208px]"><img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=700&q=80" alt="Cuisine" class="h-36 w-full rounded-2xl object-cover md:h-[208px]"></div></div><div class="mt-10 grid gap-10 lg:grid-cols-[1.5fr_.75fr]"><div class="space-y-9"><section><h2 class="text-xl font-extrabold">Description du logement</h2><p class="mt-3 text-sm leading-7 text-slate-600">${safe(item.description)}</p></section><section><h2 class="text-xl font-extrabold">Équipements et caractéristiques</h2><div class="mt-4 grid gap-3 sm:grid-cols-2">${item.features.map(feature => `<div class="rounded-xl border border-slate-200 bg-white p-3 text-sm">✓ ${safe(feature)}</div>`).join('')}</div></section><section><h2 class="text-xl font-extrabold">Emplacement</h2><p class="mt-2 text-sm leading-6 text-slate-600">Quartier indiqué : ${safe(item.area)}, Tanger. L'adresse exacte n'est pas affichée dans cette maquette. Demande à l'annonceur la localisation précise et les repères utiles avant de te déplacer.</p><div class="map-grid mt-4 flex min-h-[240px] items-center justify-center rounded-2xl border border-teal-100 p-5"><div class="rounded-xl bg-white px-5 py-4 text-center shadow-lg"><span class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 text-xl text-white">⌖</span><p class="mt-2 text-sm font-bold">${safe(item.area)} · Tanger</p><p class="mt-1 text-xs text-slate-500">Carte illustrative — position non réelle</p></div></div></section></div><aside class="space-y-5"><div class="rounded-2xl border border-slate-200 bg-white p-5"><div class="flex items-start justify-between gap-3"><div><p class="text-xs font-semibold text-slate-500">Loyer mensuel</p><p class="mt-1 text-2xl font-extrabold text-brand-800">${money(item.price)}</p></div><span class="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-800">${safe(item.type)}</span></div><hr class="my-4 border-slate-100"><h2 class="font-bold">À propos de l'annonceur</h2><div class="mt-4 flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-800">PD</span><div><p class="text-sm font-bold">Propriétaire démo</p><p class="mt-0.5 text-xs text-slate-500">Profil fictif · Tanger</p></div></div><p class="mt-4 text-sm leading-6 text-slate-600">Les coordonnées et l'identité de l'annonceur devront être vérifiées selon les règles de la plateforme.</p><button type="button" data-action="contact-owner" class="mt-4 inline-flex w-full justify-center rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-800">Envoyer une demande</button><button type="button" data-action="favorite" data-id="${item.id}" class="mt-2 inline-flex w-full justify-center rounded-lg border border-brand-700 px-4 py-2.5 text-sm font-bold text-brand-800 hover:bg-brand-50">${state.favorites.has(item.id) ? '♥ Retirer des favoris' : '♡ Ajouter aux favoris'}</button><p id="contact-feedback" class="mt-3 hidden rounded-lg bg-emerald-50 p-3 text-xs font-medium text-emerald-800" role="status"></p></div><div class="rounded-2xl border border-amber-200 bg-amber-50 p-5"><h2 class="text-sm font-bold text-amber-900">Conseils avant la visite</h2><ul class="mt-3 space-y-2 text-xs leading-5 text-amber-900"><li>• Confirme que le logement est toujours disponible.</li><li>• Demande le montant total et les éventuels frais.</li><li>• Vérifie l'adresse et visite le logement avant tout engagement.</li></ul></div></aside></div></div>`;
+    }
+
+    function renderStudent() {
+      if (!state.user || state.user.role !== 'student') return renderAccessDenied('étudiant');
+      const favListings = listings.filter(item => state.favorites.has(item.id));
+      return `<div class="view-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"><div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-brand-700">Espace personnel</p><h1 class="mt-2 text-3xl font-extrabold tracking-tight">Bonjour, ${safe(state.user.name)} 👋</h1><p class="mt-2 text-sm text-slate-500">Retrouve tes logements favoris et suis tes demandes.</p></div><a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="inline-flex items-center justify-center rounded-lg bg-brand-700 px-4 py-3 text-sm font-bold text-white hover:bg-brand-800">Explorer les logements →</a></div><section class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Favoris</p><p class="mt-2 text-3xl font-extrabold">${state.favorites.size.toString().padStart(2,'0')}</p><p class="mt-1 text-xs text-slate-400">Logements enregistrés (démo)</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Demandes envoyées</p><p class="mt-2 text-3xl font-extrabold">${state.requests.length.toString().padStart(2,'0')}</p><p class="mt-1 text-xs text-slate-400">Depuis votre espace (démo)</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Réponses reçues</p><p class="mt-2 text-3xl font-extrabold">01</p><p class="mt-1 text-xs text-slate-400">Statistiques fictives</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Profil</p><p class="mt-2 text-3xl font-extrabold">80%</p><p class="mt-1 text-xs text-slate-400">Complétude illustrative</p></div></section><section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-xl font-extrabold">Mes logements favoris</h2><p class="mt-1 text-sm text-slate-500">Les annonces enregistrées pour les retrouver facilement.</p></div><a href="#/accueil#logements" data-route="/accueil" data-scroll="logements" class="text-sm font-bold text-brand-700">Voir les annonces →</a></div><div class="mt-5 grid gap-4 md:grid-cols-2">${favListings.length ? favListings.map(item => `<article class="flex gap-4 rounded-xl border border-slate-200 p-3"><img src="${item.image}" alt="${safe(item.alt)}" class="h-28 w-28 rounded-lg object-cover"><div class="min-w-0 flex-1"><span class="rounded-full bg-brand-50 px-2 py-1 text-[10px] font-bold text-brand-800">${safe(item.type)}</span><h3 class="mt-2 text-sm font-extrabold">${safe(item.title)}</h3><p class="mt-1 text-xs text-slate-500">${safe(item.area)} · Tanger</p><p class="mt-2 text-sm font-extrabold text-brand-800">${money(item.price)} / mois</p><a href="#/annonce/${item.id}" data-route="/annonce/${item.id}" class="mt-2 inline-block text-xs font-bold text-brand-700">Consulter l'annonce →</a></div></article>`).join('') : '<p class="col-span-2 rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-500">Aucun favori pour le moment.</p>'}</div></section><section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="text-xl font-extrabold">Suivi de mes demandes</h2><p class="mt-1 text-sm text-slate-500">Exemple de suivi des demandes envoyées aux annonceurs.</p><div class="mt-5 overflow-x-auto"><table class="w-full min-w-[600px] text-left text-sm"><thead class="border-b border-slate-100 text-xs text-slate-500"><tr><th class="pb-3 pr-4">Logement</th><th class="pb-3 pr-4">Date</th><th class="pb-3 pr-4">Annonceur</th><th class="pb-3">Statut</th></tr></thead><tbody class="divide-y divide-slate-100">${state.requests.map(request => `<tr><td class="py-4 pr-4 font-semibold">${safe(request.listing)}</td><td class="py-4 pr-4 text-slate-500">${safe(request.date)}</td><td class="py-4 pr-4 text-slate-500">${safe(request.owner)}</td><td class="py-4"><span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800">${safe(request.status)}</span></td></tr>`).join('')}</tbody></table></div></section><section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="text-xl font-extrabold">Mon profil étudiant</h2><p class="mt-1 text-sm text-slate-500">Informations d'exemple, non enregistrées.</p><form class="mt-5 grid gap-4 sm:grid-cols-2" id="student-profile"><div><label class="mb-1.5 block text-xs font-semibold text-slate-700" for="student-name">Nom complet</label><input id="student-name" value="Yasmine Étudiante" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label class="mb-1.5 block text-xs font-semibold text-slate-700" for="student-email">Adresse e-mail</label><input id="student-email" value="${accounts.student.email}" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label class="mb-1.5 block text-xs font-semibold text-slate-700" for="student-school">Établissement</label><input id="student-school" placeholder="Nom de l'établissement" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label class="mb-1.5 block text-xs font-semibold text-slate-700" for="student-phone">Téléphone</label><input id="student-phone" placeholder="+212 ..." class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div class="sm:col-span-2"><button type="button" data-action="profile-demo" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">Enregistrer (simulation)</button><span id="profile-feedback" class="ml-3 text-xs text-emerald-700"></span></div></form></section></div>`;
+    }
+
+    function renderOwner() {
+      if (!state.user || state.user.role !== 'owner') return renderAccessDenied('propriétaire');
+      return `<div class="view-enter mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8"><div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-brand-700">Espace annonceur</p><h1 class="mt-2 text-3xl font-extrabold tracking-tight">Bonjour, ${safe(state.user.name)} 👋</h1><p class="mt-2 text-sm text-slate-500">Gérez vos logements et consultez les demandes des étudiants.</p></div><a href="#/proprietaire/ajouter" data-route="/proprietaire/ajouter" class="inline-flex items-center justify-center rounded-lg bg-brand-700 px-4 py-3 text-sm font-bold text-white hover:bg-brand-800">+ Ajouter une annonce</a></div><section class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Mes annonces</p><p class="mt-2 text-3xl font-extrabold">${state.ownerListings.length.toString().padStart(2,'0')}</p><p class="mt-1 text-xs text-slate-400">Nombre fictif</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Annonces visibles</p><p class="mt-2 text-3xl font-extrabold">02</p><p class="mt-1 text-xs text-slate-400">Exemple de statut</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">Demandes reçues</p><p class="mt-2 text-3xl font-extrabold">05</p><p class="mt-1 text-xs text-slate-400">Données de démonstration</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-xs font-semibold text-slate-500">À traiter</p><p class="mt-2 text-3xl font-extrabold">02</p><p class="mt-1 text-xs text-slate-400">Demandes en attente</p></div></section><section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-xl font-extrabold">Mes annonces</h2><p class="mt-1 text-sm text-slate-500">Consultez l'état de vos logements publiés.</p></div><a href="#/proprietaire/ajouter" data-route="/proprietaire/ajouter" class="text-sm font-bold text-brand-700">Ajouter un logement →</a></div><div class="mt-5 space-y-3">${state.ownerListings.map(item => `<article class="flex flex-col gap-3 rounded-xl border border-slate-200 p-3 sm:flex-row sm:items-center"><img src="${listings.find(l => l.id === item.id)?.image || listings[0].image}" alt="Aperçu du logement" class="h-24 w-full rounded-lg object-cover sm:w-32"><div class="min-w-0 flex-1"><h3 class="text-sm font-extrabold">${safe(item.title)}</h3><p class="mt-1 text-xs text-slate-500">${money(item.price)} / mois · Réf. LOG-${String(item.id).padStart(3,'0')}</p><span class="mt-2 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">${safe(item.status)}</span></div><a href="#/annonce/${item.id <= 3 ? item.id : 1}" data-route="/annonce/${item.id <= 3 ? item.id : 1}" class="rounded-lg border border-slate-200 px-3 py-2 text-center text-xs font-bold hover:bg-slate-50">Voir l'annonce</a></article>`).join('')}</div></section><section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="text-xl font-extrabold">Ajouter un logement</h2><p class="mt-1 text-sm text-slate-500">Cette action ajoute une annonce temporaire à cette démonstration. Elle n'est pas envoyée à un serveur.</p><form id="listing-form" class="mt-5 grid gap-4 sm:grid-cols-2"><div class="sm:col-span-2"><label for="listing-title" class="mb-1.5 block text-xs font-semibold text-slate-700">Titre de l'annonce</label><input id="listing-title" required placeholder="Ex. : Studio meublé proche du centre" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="listing-type" class="mb-1.5 block text-xs font-semibold text-slate-700">Type de logement</label><select id="listing-type" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"><option>Chambre</option><option>Studio</option><option>Appartement</option></select></div><div><label for="listing-price" class="mb-1.5 block text-xs font-semibold text-slate-700">Loyer mensuel (DH)</label><input id="listing-price" type="number" min="1" required placeholder="Ex. : 1800" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="listing-city" class="mb-1.5 block text-xs font-semibold text-slate-700">Ville</label><input id="listing-city" value="Tanger" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="listing-area" class="mb-1.5 block text-xs font-semibold text-slate-700">Quartier</label><input id="listing-area" required placeholder="Ex. : Malabata" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div class="sm:col-span-2"><label for="listing-description" class="mb-1.5 block text-xs font-semibold text-slate-700">Description et conditions</label><textarea id="listing-description" rows="3" placeholder="Décrivez le logement, les équipements et les conditions..." class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></textarea></div><div class="sm:col-span-2 flex flex-wrap items-center gap-3"><button type="submit" class="rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-800">Ajouter à la démo</button><span id="listing-feedback" class="text-xs text-emerald-700" role="status"></span></div></form></section><section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="text-xl font-extrabold">Demandes reçues</h2><p class="mt-1 text-sm text-slate-500">Liste illustrative des étudiants intéressés par vos annonces.</p><div class="mt-5 overflow-x-auto"><table class="w-full min-w-[620px] text-left text-sm"><thead class="border-b border-slate-100 text-xs text-slate-500"><tr><th class="pb-3 pr-4">Étudiant</th><th class="pb-3 pr-4">Annonce</th><th class="pb-3 pr-4">Date</th><th class="pb-3">Statut</th></tr></thead><tbody class="divide-y divide-slate-100"><tr><td class="py-4 pr-4 font-semibold">Étudiant démo</td><td class="py-4 pr-4 text-slate-600">Studio meublé</td><td class="py-4 pr-4 text-slate-500">18/12/2026</td><td class="py-4"><span class="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">Nouvelle</span></td></tr><tr><td class="py-4 pr-4 font-semibold">Yasmine E.</td><td class="py-4 pr-4 text-slate-600">Chambre colocation</td><td class="py-4 pr-4 text-slate-500">20/12/2026</td><td class="py-4"><span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800">En attente</span></td></tr></tbody></table></div></section><section class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 class="text-xl font-extrabold">Profil propriétaire</h2><p class="mt-1 text-sm text-slate-500">Informations de démonstration.</p><form id="owner-profile" class="mt-5 grid gap-4 sm:grid-cols-2"><div><label for="owner-name" class="mb-1.5 block text-xs font-semibold text-slate-700">Nom / raison sociale</label><input id="owner-name" value="Karim — Propriétaire démo" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="owner-phone" class="mb-1.5 block text-xs font-semibold text-slate-700">Téléphone de contact</label><input id="owner-phone" value="+212 6 00 00 00 00" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="owner-email" class="mb-1.5 block text-xs font-semibold text-slate-700">Adresse e-mail</label><input id="owner-email" value="${accounts.owner.email}" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="owner-kind" class="mb-1.5 block text-xs font-semibold text-slate-700">Type d'annonceur</label><select id="owner-kind" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"><option>Propriétaire particulier</option><option>Agence immobilière</option></select></div><div class="sm:col-span-2"><button type="button" data-action="profile-demo" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">Enregistrer (simulation)</button><span id="profile-feedback" class="ml-3 text-xs text-emerald-700"></span></div></form></section></div>`;
+    }
+
+    function renderAddListing() {
+      if (!state.user || state.user.role !== 'owner') return renderAccessDenied('propriétaire');
+      return `<div class="view-enter mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8"><a href="#/proprietaire" data-route="/proprietaire" class="text-sm font-semibold text-brand-700">← Retour à mon espace</a><div class="mt-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8"><span class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800">Espace propriétaire</span><h1 class="mt-4 text-3xl font-extrabold">Ajouter une annonce</h1><p class="mt-2 text-sm leading-6 text-slate-500">Présente ton logement avec des informations claires pour aider les étudiants à faire leur choix.</p><form id="listing-form" class="mt-7 grid gap-4 sm:grid-cols-2"><div class="sm:col-span-2"><label for="listing-title" class="mb-1.5 block text-xs font-semibold text-slate-700">Titre de l'annonce</label><input id="listing-title" required placeholder="Ex. : Studio meublé proche du centre" class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></div><div><label for="listing-type" class="mb-1.5 block text-xs font-semibold text-slate-700">Type de logement</label><select id="listing-type" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm"><option>Chambre</option><option>Studio</option><option>Appartement</option></select></div><div><label for="listing-price" class="mb-1.5 block text-xs font-semibold text-slate-700">Loyer mensuel (DH)</label><input id="listing-price" type="number" min="1" required placeholder="Ex. : 1800" class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></div><div><label for="listing-city" class="mb-1.5 block text-xs font-semibold text-slate-700">Ville</label><input id="listing-city" value="Tanger" class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></div><div><label for="listing-area" class="mb-1.5 block text-xs font-semibold text-slate-700">Quartier</label><input id="listing-area" required placeholder="Ex. : Malabata" class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></div><div class="sm:col-span-2"><label for="listing-description" class="mb-1.5 block text-xs font-semibold text-slate-700">Description</label><textarea id="listing-description" rows="4" placeholder="Décrivez les équipements, les conditions et la disponibilité..." class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></textarea></div><div class="sm:col-span-2 flex flex-wrap items-center gap-3"><button type="submit" class="rounded-lg bg-brand-700 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">Ajouter l'annonce (démo)</button><span id="listing-feedback" class="text-xs text-emerald-700" role="status"></span></div></form></div></div>`;
+    }
+
+    function renderAccessDenied(role) {
+      return `<section class="view-enter mx-auto max-w-xl px-4 py-20 text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-2xl">🔒</div><h1 class="mt-5 text-2xl font-extrabold">Accès réservé</h1><p class="mt-2 text-sm leading-6 text-slate-500">Connecte-toi avec un compte ${role} pour accéder à cet espace.</p><a href="#/connexion" data-route="/connexion" class="mt-6 inline-flex rounded-lg bg-brand-700 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800">Aller à la connexion</a></section>`;
+    }
+
+    function render() {
+      const current = route();
+      updateNav();
+      if (current.path === 'connexion') app.innerHTML = renderLogin(current.params);
+      else if (current.path.startsWith('annonce/')) app.innerHTML = renderDetail(current.path.split('/')[1]);
+      else if (current.path === 'etudiant') app.innerHTML = renderStudent();
+      else if (current.path === 'proprietaire') app.innerHTML = renderOwner();
+      else if (current.path === 'proprietaire/ajouter') app.innerHTML = renderAddListing();
+      else app.innerHTML = renderHome();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (window.location.hash.includes('#logements')) setTimeout(() => document.getElementById('logements')?.scrollIntoView({ behavior: 'smooth' }), 40);
+      if (window.location.hash.includes('#fonctionnement')) setTimeout(() => document.getElementById('fonctionnement')?.scrollIntoView({ behavior: 'smooth' }), 40);
+    }
+
+    function login(role) {
+      state.user = { role: accounts[role].role, name: accounts[role].name, email: accounts[role].email };
+      go(role === 'student' ? '/etudiant' : '/proprietaire');
+    }
+
+    function logout() {
+      state.user = null;
+      go('/accueil');
+    }
+
+    document.addEventListener('click', event => {
+      const routeLink = event.target.closest('[data-route]');
+      if (routeLink) {
+        const path = routeLink.dataset.route;
+        const scrollTarget = routeLink.dataset.scroll;
+        if (!scrollTarget) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuButton.setAttribute('aria-expanded', 'false');
+        }
+        if (scrollTarget) {
+          event.preventDefault();
+          if (route().path !== 'accueil') {
+            window.location.hash = '#/accueil';
+            setTimeout(() => document.getElementById(scrollTarget)?.scrollIntoView({ behavior: 'smooth' }), 80);
+          } else {
+            document.getElementById(scrollTarget)?.scrollIntoView({ behavior: 'smooth' });
+          }
+          mobileMenu.classList.add('hidden');
+          return;
+        }
+      }
+      const action = event.target.closest('[data-action]');
+      if (!action) return;
+      if (action.dataset.action === 'quick-login') login(action.dataset.role);
+      if (action.dataset.action === 'logout') logout();
+      if (action.dataset.action === 'favorite') {
+        const id = Number(action.dataset.id);
+        if (state.favorites.has(id)) state.favorites.delete(id); else state.favorites.add(id);
+        render();
+        if (route().path.startsWith('annonce/')) document.getElementById('contact-feedback')?.classList.add('hidden');
+      }
+      if (action.dataset.action === 'contact-owner') {
+        if (!state.user || state.user.role !== 'student') { go('/connexion?role=student'); return; }
+        const item = listings.find(listing => listing.id === Number(route().path.split('/')[1])) || listings[0];
+        state.requests.unshift({ listing: item.title, date: new Date().toLocaleDateString('fr-FR'), owner: 'Propriétaire démo', status: 'Envoyée (démo)' });
+        const feedback = document.getElementById('contact-feedback');
+        if (feedback) { feedback.textContent = 'Demande ajoutée à la démonstration. Aucune demande réelle n’a été envoyée.'; feedback.classList.remove('hidden'); }
+      }
+      if (action.dataset.action === 'profile-demo') {
+        const feedback = document.getElementById('profile-feedback');
+        if (feedback) feedback.textContent = 'Modifications simulées : aucune donnée n’a été enregistrée.';
+      }
+    });
+
+    document.addEventListener('submit', event => {
+      if (event.target.id === 'login-form') {
+        event.preventDefault();
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        const match = Object.entries(accounts).find(([, account]) => account.email === email && account.password === password);
+        const message = document.getElementById('login-message');
+        if (!match) { message.textContent = 'Identifiants incorrects. Utilise un des comptes de démonstration affichés ci-dessus.'; message.classList.remove('hidden'); return; }
+        login(match[0]);
+      }
+      if (event.target.id === 'search-form') {
+        event.preventDefault();
+        const city = document.getElementById('search-city').value.trim().toLowerCase();
+        const type = document.getElementById('search-type').value;
+        const budget = document.getElementById('search-budget').value;
+        const filtered = listings.filter(item => {
+          const locationMatch = !city || item.city.toLowerCase().includes(city) || item.area.toLowerCase().includes(city);
+          const typeMatch = !type || item.type === type;
+          const budgetMatch = !budget || (budget === '1500' ? item.price < 1500 : budget === '2500' ? item.price >= 1500 && item.price <= 2500 : item.price > 2500);
+          return locationMatch && typeMatch && budgetMatch;
+        });
+        const grid = document.getElementById('listing-grid');
+        grid.innerHTML = filtered.map(listingCard).join('');
+        document.getElementById('listing-count').textContent = `${filtered.length} annonce(s)`;
+        document.getElementById('no-results').classList.toggle('hidden', filtered.length > 0);
+        document.getElementById('logements').scrollIntoView({ behavior: 'smooth' });
+      }
+      if (event.target.id === 'listing-form') {
+        event.preventDefault();
+        const title = document.getElementById('listing-title').value.trim();
+        const type = document.getElementById('listing-type').value;
+        const price = Number(document.getElementById('listing-price').value);
+        const city = document.getElementById('listing-city').value.trim() || 'Tanger';
+        const area = document.getElementById('listing-area').value.trim();
+        const description = document.getElementById('listing-description').value.trim() || 'Description à compléter.';
+        const newId = Math.max(...listings.map(item => item.id)) + 1;
+        const newListing = { id: newId, type, title, area, city, price, status: 'Nouvelle annonce (démo)', image: 'https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1000&q=85', alt: 'Logement ajouté en démonstration', description, features: ['Informations à confirmer', 'Disponibilité à confirmer', 'Conditions à préciser'] };
+        listings.unshift(newListing);
+        state.ownerListings.unshift({ id: newId, title, price, area, status: 'Ajoutée en démo' });
+        const feedback = document.getElementById('listing-feedback');
+        if (feedback) feedback.textContent = 'Annonce ajoutée temporairement au prototype.';
+        event.target.reset();
+        if (route().path === 'proprietaire/ajouter') { go('/proprietaire'); }
+        else { render(); }
+      }
+    });
+
+    mobileMenuButton.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
+    });
+    window.addEventListener('hashchange', render);
+
+    // Démarrage : l'utilisateur arrive sur l'accueil par défaut.
+    render();
+  </script>
+</body>
+</html>
